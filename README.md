@@ -110,7 +110,7 @@ Replaced eager loading of like collections with DTO projection and database-side
 
 The benchmark used local SQLite with identical seed data and three runs per version.
 
-[Benchmark methodology and individual results](https://github.com/Brewixel/ReArt/blob/main/docs/feed-performance.md)
+[Benchmark methodology and individual results](https://github.com/Brewixel/ReArt/blob/dev/docs/feed-performance.md)
 
 ## Featured projects
 
@@ -126,7 +126,7 @@ A distributed backend for mentorship booking, designed around concurrency, relia
 
 **Stack:** .NET 10, ASP.NET Core, EF Core, PostgreSQL, RabbitMQ, MassTransit, Polly, Keycloak, Docker Compose, xUnit, Testcontainers.
 
-[Source code & documentation](https://github.com/Brewixel/YouMentor) · [Architecture](https://github.com/Brewixel/YouMentor/blob/main/docs/architecture.md)
+[Source code & documentation](https://github.com/Brewixel/YouMentor) · [Architecture](https://github.com/Brewixel/YouMentor/blob/dev/docs/architecture.md)
 
 ### [ReArt](https://github.com/Brewixel/ReArt) — Full-Stack Application & Modernization
 
@@ -139,7 +139,7 @@ A web application for digital artists, developed independently from database des
 
 **Stack:** .NET 8, ASP.NET Core, EF Core, SQLite, React, Angular, TypeScript, MobX, RxJS, SignalR, xUnit.
 
-[Source code & documentation](https://github.com/Brewixel/ReArt) · [Performance case study](https://github.com/Brewixel/ReArt/blob/main/docs/feed-performance.md)
+[Source code & documentation](https://github.com/Brewixel/ReArt) · [Performance case study](https://github.com/Brewixel/ReArt/blob/dev/docs/feed-performance.md)
 
 ## Education
 
@@ -150,6 +150,8 @@ A web application for digital artists, developed independently from database des
 💼 **LinkedIn:** [https://www.linkedin.com/in/nikita-ovechenko-dev](https://www.linkedin.com/in/nikita-ovechenko-dev)
 
 💬 **Telegram:** [https://t.me/nikita_ovv](https://t.me/nikita_ovv)
+
+📱 **WhatsApp:** [@nikita_ovechenko](https://wa.me/37455135761)
 
 📧 **Email:** [nikita.dev.job@gmail.com](mailto:nikita.dev.job@gmail.com)
 
