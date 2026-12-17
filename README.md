@@ -1,10 +1,14 @@
-# Nikita Ovechenko
+# Nikita Ovechenko | .NET Software Engineer
 
-**.NET Software Engineer | Backend & Full-Stack Development**
+**Focus:** Backend & Full-Stack Development, distributed systems, database performance, reliable background processing
 
-📍 Yerevan, Armenia · 🟢 Open to remote work & relocation
+**Experience:** 7+ years in software development · 5+ years of commercial experience
 
-[LinkedIn](https://www.linkedin.com/in/nikita-ovechenko-dev/) · [Telegram](https://t.me/nikita_ovv)
+**Impact:** Enterprise systems serving thousands of users · 100K+ records processed using custom background processing infrastructure in production
+
+🌍 **Location:** Yerevan, Armenia (UTC+4) · Remote worldwide · Open to relocation
+
+📄 [Download CV (PDF)](https://github.com/Brewixel/Brewixel/releases/latest/download/Nikita_Ovechenko_CV.pdf)
 
 ## About me
 
@@ -33,7 +37,7 @@ I also build full-stack applications with React, Angular, and TypeScript, delive
 
 - Develop enterprise and service-oriented .NET systems, including an internal B2B CRM for a major technology company.
 - Act as the primary developer of a product subsystem with complex business rules, relationships, object-level access control, and automated workflows.
-- Designed and implemented reusable background mass-processing infrastructure using PostgreSQL and Quartz.NET, handling hundreds of thousands of records in production with concurrency control, progress tracking, recovery, and retries.
+- Designed and implemented reusable background mass-processing infrastructure using PostgreSQL and Quartz.NET, handling 100K+ records in production with concurrency control, progress tracking, recovery, and retries.
 - Develop service integrations with REST APIs, gRPC, and RabbitMQ; work with distributed caching and Redis cache invalidation.
 - Developed and optimized business reporting, eliminating N+1 queries and applying PostgreSQL partial indexes.
 
@@ -55,6 +59,58 @@ I also build full-stack applications with React, Angular, and TypeScript, delive
 | **Frontend** | TypeScript, JavaScript, React, Angular, MobX, RxJS, Vite, SignalR, HTML, CSS |
 | **Infrastructure** | Docker, Docker Compose, Linux, Git, GitHub Actions, Azure DevOps, Keycloak |
 | **Testing** | xUnit, Moq, FluentAssertions, Testcontainers, Postman |
+
+## Selected engineering case studies
+
+### MassUpdating — Reliable Background Processing Infrastructure
+
+**GBC Team · Commercial project · NDA**
+
+**Challenge:** Large-scale business operations required reliable background execution, protection against conflicting concurrent requests, progress tracking, and recovery from partial failures.
+
+**Solution:** I designed and implemented a reusable background processing framework, separating business-specific handlers from execution infrastructure.
+
+- Transactional job registration and conflict prevention using PostgreSQL partial unique indexes.
+- Persistent Quartz.NET jobs and recovery of unscheduled operations.
+- Atomic item claiming, heartbeat-based execution monitoring, and execution tokens.
+- Per-record state management, batch inserts, error isolation, and progress tracking.
+- Asynchronous business result handling through events and periodic reconciliation.
+- Controlled cancellation, interruption, and retry of failed items.
+
+**Impact:** Deployed in production and used to process **100K+ records**, with reusable infrastructure, transparent execution status, and recovery capabilities.
+
+**Tech:** C#, .NET, PostgreSQL, Quartz.NET, asynchronous processing, concurrency control.
+
+### YouMentor — Distributed Systems & Reliable Messaging
+
+**Independent engineering project**
+
+**Challenge:** Ensure consistent session booking under concurrent requests and reliable notification processing across independent services, even when the message broker is temporarily unavailable.
+
+**Solution:** I designed a distributed backend with explicit service boundaries and independent PostgreSQL databases, communicating through RabbitMQ message contracts.
+
+- Concurrency-safe booking and cancellation with EF Core optimistic concurrency and targeted retries that re-evaluate domain rules.
+- Custom Transactional Outbox that persists business changes and notification commands atomically.
+- Concurrent outbox workers with bounded parallelism, `FOR UPDATE SKIP LOCKED`, Channel-based signaling, and fallback polling.
+- Publisher confirmations, mandatory message routing, and Polly resilience policies (Retry, Circuit Breaker, and Timeout) with automatic delivery recovery after broker outages.
+- Transactional Inbox with database-enforced deduplication to make at-least-once notification delivery safe for persisted notification history.
+- Integration tests with real PostgreSQL instances covering concurrency, transactional consistency, sender failure recovery, and duplicate notification processing.
+
+**Tech:** .NET 10, ASP.NET Core, EF Core, PostgreSQL, RabbitMQ, MassTransit, Polly, Keycloak, Testcontainers, Docker Compose.
+
+[Architecture and implementation details](https://github.com/Brewixel/YouMentor)
+
+### ReArt — Performance Optimization & Modernization
+
+**Independent full-stack project**
+
+Replaced eager loading of like collections with DTO projection and database-side aggregation, avoiding repeated transfer of large image payloads. Introduced keyset pagination and database-enforced idempotency for like operations.
+
+**Result:** approximately **15× faster** mean elapsed time (11,776 ms → 772 ms), SQL result rows reduced from 806 to 21, and SQL results exported as JSON reduced from 499.2 MiB to 22.4 MiB.
+
+The benchmark used local SQLite with identical seed data and three runs per version.
+
+[Benchmark methodology and individual results](https://github.com/Brewixel/ReArt/blob/main/docs/feed-performance.md)
 
 ## Featured projects
 
@@ -85,36 +141,18 @@ A web application for digital artists, developed independently from database des
 
 [Source code & documentation](https://github.com/Brewixel/ReArt) · [Performance case study](https://github.com/Brewixel/ReArt/blob/main/docs/feed-performance.md)
 
-## Selected engineering results
-
-### ReArt — EF Core feed query optimization
-
-Replaced eager loading of like collections with DTO projection and database-side aggregation, avoiding repeated transfer of large image payloads.
-
-| Metric | Before | After |
-| --- | ---: | ---: |
-| Mean elapsed time | 11,776 ms | 772 ms |
-| SQL result rows | 806 | 21 |
-| SQL result exported as JSON | 499.2 MiB | 22.4 MiB |
-
-**Result:** approximately 15× faster mean query execution in a local SQLite comparison using identical seed data and three runs per version.
-
-[Benchmark methodology and individual results](https://github.com/Brewixel/ReArt/blob/main/docs/feed-performance.md)
-
-### YouMentor — Reliable message processing
-
-Separated business transactions from broker delivery using a custom Transactional Outbox with concurrent workers and resilience policies. Implemented consumer-side deduplication to handle at-least-once delivery without duplicating persisted notifications.
-
-[Architecture and implementation details](https://github.com/Brewixel/YouMentor)
-
 ## Education
 
 **B.Sc. in Software Engineering** · Southwest State University · 2019–2023
 
-## Contact
+## Let's Connect
 
-Open to backend and full-stack opportunities, remote work, and relocation.
+💼 **LinkedIn:** [https://www.linkedin.com/in/nikita-ovechenko-dev](https://www.linkedin.com/in/nikita-ovechenko-dev)
 
-- **LinkedIn:** [nikita-ovechenko-dev](https://www.linkedin.com/in/nikita-ovechenko-dev/)
-- **Telegram:** [@nikita_ovv](https://t.me/nikita_ovv)
-- **Location:** Yerevan, Armenia
+💬 **Telegram:** [https://t.me/nikita_ovv](https://t.me/nikita_ovv)
+
+📧 **Email:** [nikita.dev.job@gmail.com](mailto:nikita.dev.job@gmail.com)
+
+📄 **Resume:** [Download CV (PDF)](https://github.com/Brewixel/Brewixel/releases/latest/download/Nikita_Ovechenko_CV.pdf)
+
+🌍 **Location:** Yerevan, Armenia (UTC+4) · Remote worldwide · Open to relocation
